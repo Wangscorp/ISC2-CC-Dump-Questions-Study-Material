@@ -274,6 +274,9 @@ h1, h2, h3 { font-family: Manrope, "Segoe UI", sans-serif; }
 .results-hero .eyebrow { justify-content: center; }
 .results-hero h1 { margin: 11px 0 7px; font-size: 31px; }
 .results-hero > p { margin-bottom: 0; color: #8691a3; font-size: 11px; line-height: 1.7; }
+.exam-grade { display: inline-block; margin: 4px 0 7px; padding: 6px 10px; border: 1px solid; border-radius: 5px; font-size: 10px; font-weight: 800; letter-spacing: .5px; }
+.exam-grade.is-pass { color: #14805f; background: #e6f7ef; border-color: #c9ecdc; }
+.exam-grade.is-fail { color: #ae4c56; background: #fff0f1; border-color: #f1d8da; }
 .results-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 13px; }
 .score-card, .domain-results { padding: 18px; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
 .score-number { margin: 14px 0 1px; font-family: Manrope, sans-serif; font-size: 38px; font-weight: 800; letter-spacing: -2px; }
@@ -511,14 +514,16 @@ h1, h2, h3 { font-family: Manrope, "Segoe UI", sans-serif; }
 }
 
 :root[data-theme="dark"] .answer-option.is-correct,
-:root[data-theme="dark"] .feedback-correct {
+:root[data-theme="dark"] .feedback-correct,
+:root[data-theme="dark"] .exam-grade.is-pass {
   color: #d7f6e8;
   background: #18372f;
   border-color: #34745f;
 }
 
 :root[data-theme="dark"] .answer-option.is-incorrect,
-:root[data-theme="dark"] .feedback-incorrect {
+:root[data-theme="dark"] .feedback-incorrect,
+:root[data-theme="dark"] .exam-grade.is-fail {
   color: #ffe3e5;
   background: #3a242d;
   border-color: #854550;

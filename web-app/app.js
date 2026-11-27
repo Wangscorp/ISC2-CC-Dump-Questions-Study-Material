@@ -2,6 +2,7 @@ import { domains, coreQuestions } from "./question-bank.js";
 import { lessons, securityPlusDomains } from "./study-content.js";
 import { generateCcQuestions, generateSecurityPlusQuestions } from "./question-generator.js";
 
+const EXAM_PASS_PERCENT = 80;
 const ccQuestions = [...coreQuestions, ...generateCcQuestions()];
 const securityPlusQuestions = generateSecurityPlusQuestions();
 const app = document.querySelector("#app");
@@ -216,7 +217,7 @@ function renderHome() {
           </button>
           <button class="mode-card" data-mode="exam" type="button" aria-pressed="false">
             <span class="mode-icon exam-icon" aria-hidden="true">◷</span>
-            <span><strong>Exam mode</strong><small>Answer the set first. Review your results and explanations at the end.</small></span>
+            <span><strong>Exam mode</strong><small>Answer the set first. Earn a passing grade at 80%, then review your results and explanations.</small></span>
             <span class="mode-check" aria-hidden="true">✓</span>
           </button>
         </div>
@@ -350,7 +351,7 @@ function renderSecurityPlus() {
       <div class="practice-panel">
         <div class="mode-options" role="group" aria-label="Security+ practice mode">
           <button class="mode-card is-selected" data-mode="practice" type="button" aria-pressed="true"><span class="mode-icon practice-icon" aria-hidden="true">✦</span><span><strong>Study mode</strong><small>Check answers and review explanations as you go.</small></span><span class="mode-check" aria-hidden="true">✓</span></button>
-          <button class="mode-card" data-mode="exam" type="button" aria-pressed="false"><span class="mode-icon exam-icon" aria-hidden="true">◷</span><span><strong>Exam mode</strong><small>Finish the full set before seeing your score and review.</small></span><span class="mode-check" aria-hidden="true">✓</span></button>
+          <button class="mode-card" data-mode="exam" type="button" aria-pressed="false"><span class="mode-icon exam-icon" aria-hidden="true">◷</span><span><strong>Exam mode</strong><small>Finish the full set. Earn a passing grade at 80%, then review your score.</small></span><span class="mode-check" aria-hidden="true">✓</span></button>
         </div>
         <div class="practice-settings">
           <label class="setting-field">Advanced topic
@@ -540,6 +541,7 @@ function renderResults() {
   const answered = state.answers.filter((answer) => answer !== null).length;
   const correct = state.answers.reduce((total, answer, index) => total + (answer === state.quiz[index].answer ? 1 : 0), 0);
   const percent = state.quiz.length ? Math.round((correct / state.quiz.length) * 100) : 0;
+  const examPassed = state.mode === "exam" && percent >= EXAM_PASS_PERCENT;
   const domainCounts = new Map(courseDomains.map((domain) => [domain.id, { ...domain, total: 0, correct: 0 }]));
   state.quiz.forEach((question, index) => {
     const result = domainCounts.get(question.domain);
@@ -562,15 +564,16 @@ function renderResults() {
       <div class="results-icon" aria-hidden="true">${percent >= 80 ? "✦" : "↗"}</div>
       <div class="eyebrow">${courseName === "CC" ? "CC SET COMPLETE" : "SECURITY+ ADVANCED SET COMPLETE"}</div>
       <h1>${percent >= 80 ? "Nicely done." : "Keep building."}</h1>
+      ${state.mode === "exam" ? `<div class="exam-grade ${examPassed ? "is-pass" : "is-fail"}" role="status">${examPassed ? "PASS" : "NOT PASSED"} · ${EXAM_PASS_PERCENT}% required</div>` : ""}
       <p>${encouragement}</p>
     </section>
     <section class="results-grid">
       <div class="score-card">
-        <div class="eyebrow">YOUR SCORE</div>
+        <div class="eyebrow">${state.mode === "exam" ? "YOUR EXAM SCORE" : "YOUR SCORE"}</div>
         <div class="score-number">${correct}<span>/${state.quiz.length}</span></div>
         <div class="score-percent">${percent}% correct</div>
         <div class="score-track"><span style="width:${percent}%"></span></div>
-        <p>${state.quiz.length - answered} unanswered ${state.quiz.length - answered === 1 ? "question" : "questions"} count as incorrect in your score.</p>
+        <p>${state.mode === "exam" ? `Practice grading uses an ${EXAM_PASS_PERCENT}% passing score; this is not an official scaled exam score. ` : ""}${state.quiz.length - answered} unanswered ${state.quiz.length - answered === 1 ? "question" : "questions"} count as incorrect in your score.</p>
       </div>
       <div class="domain-results">
         <div class="eyebrow">PERFORMANCE BY DOMAIN</div>
