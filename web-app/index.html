@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fb">
+    <meta name="description" content="Read the five ISC2 CC study domains and practice randomized CC or advanced Security+ questions with explanations.">
+    <title>CC Ready | Cybersecurity Study and Practice</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="./" aria-label="CC Ready home">
+          <span class="brand-mark" aria-hidden="true">CC</span>
+          <span><strong>CC Ready</strong><small>ISC2 exam practice</small></span>
+        </a>
+        <div class="sidebar-label">YOUR STUDY SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-link is-active" data-view="home" type="button"><span aria-hidden="true">▦</span> Overview</button>
+          <button class="nav-link" data-view="reading" type="button"><span aria-hidden="true">◫</span> Read domains</button>
+          <button class="nav-link" data-view="secplus" type="button"><span aria-hidden="true">✦</span> Security+ advanced</button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-icon" aria-hidden="true">✦</span>
+          <strong>Small steps add up.</strong>
+          <p>Practice a few questions, review the explanations, and revisit the domains that need more attention.</p>
+        </div>
+        <div class="sidebar-footer">An independent study aid<br>Not affiliated with ISC2</div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">Study room <span aria-hidden="true">/</span> <strong id="page-label">Overview</strong></div>
+          <span class="topbar-label">CC & Security+ self-study</span>
+        </header>
+        <div id="app" class="page-content" aria-live="polite"></div>
+      </main>
+    </div>
+  </body>
+</html>

@@ -10,11 +10,20 @@ This Official (ISC)² Certified in Cybersecurity (CC) self-paced course provides
 
 ## Step By Step to prepare for ISC2 CC exam
 1. Start The ISC2 CC course
-2. Read the Resources by ISC2
+2. Read the in-app study guides for the five CC domains
 3. Check the notes and other resources in this repo
 4. Try the dump questions
 5. Go to exam hall :)
 
+## CC Ready web app
+
+This repository includes a static, browser-based study app in the [`web-app/`](./web-app/) folder. To run it locally, start `python -m http.server 8000` from the repository root and visit `http://localhost:8000/web-app/`. You can also publish the repository with GitHub Pages. It includes self-contained, readable summaries of all five CC domains, randomized CC and separate advanced Security+ practice, immediate study-mode feedback with locked submitted answers and explanations for right and wrong choices, exam mode, and domain performance insights. Domain lessons and answer explanations are displayed in the app; no PDF links are required for studying.
+
+The CC section provides over 6,000 original question variations generated from 125 curated course concepts; each attempt has at least 100 questions. Previously used questions are tracked in the browser and avoided until the pool is exhausted. The separate advanced Security+ section creates its own question sets from the concepts in the repository's supplied Security+ notes. These are original practice questions, not official ISC2 or CompTIA exam questions. The supplied Security+ notes reference the older SY0-501 exam, so check CompTIA's current objectives separately.
+
+To publish on GitHub Pages, open the repository's **Settings → Pages**, choose **Deploy from a branch**, and select the branch and root (`/`) folder. The app will be available at `https://<owner>.github.io/<repository>/web-app/`. No build step or package installation is required.
+
+Authored examples are in [`web-app/question-bank.js`](./web-app/question-bank.js); generated question concepts and variants are in [`web-app/question-generator.js`](./web-app/question-generator.js); and the in-app reading material is in [`web-app/study-content.js`](./web-app/study-content.js). Page styles and app behavior are in [`web-app/styles.css`](./web-app/styles.css) and [`web-app/app.js`](./web-app/app.js).
 
 
 
