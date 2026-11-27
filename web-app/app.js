@@ -6,8 +6,10 @@ const ccQuestions = [...coreQuestions, ...generateCcQuestions()];
 const securityPlusQuestions = generateSecurityPlusQuestions();
 const app = document.querySelector("#app");
 const pageLabel = document.querySelector("#page-label");
+const themeSelect = document.querySelector("#theme-select");
 const navButtons = [...document.querySelectorAll(".nav-link")];
 const fallbackHistory = new Map();
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
 const state = {
   view: "home",
   course: "cc",
@@ -20,6 +22,41 @@ const state = {
   revealed: new Set(),
   currentQuestion: 0
 };
+
+function applyTheme(preference) {
+  const resolvedTheme = preference === "system"
+    ? (systemTheme.matches ? "dark" : "light")
+    : preference;
+  document.documentElement.dataset.theme = resolvedTheme;
+  document.documentElement.dataset.themePreference = preference;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute(
+    "content",
+    resolvedTheme === "dark" ? "#111827" : "#f5f7fb"
+  );
+  if (themeSelect && themeSelect.value !== preference) themeSelect.value = preference;
+}
+
+function setThemePreference(preference) {
+  applyTheme(preference);
+  try {
+    if (preference === "system") localStorage.removeItem("cc-ready-theme");
+    else localStorage.setItem("cc-ready-theme", preference);
+  } catch (error) {
+    console.warn("Unable to save the color theme preference; it will apply for this visit.", error);
+  }
+}
+
+themeSelect.addEventListener("change", (event) => {
+  setThemePreference(event.target.value);
+});
+
+systemTheme.addEventListener("change", () => {
+  if (document.documentElement.dataset.themePreference === "system") {
+    applyTheme("system");
+  }
+});
+
+applyTheme(document.documentElement.dataset.themePreference || "system");
 
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({

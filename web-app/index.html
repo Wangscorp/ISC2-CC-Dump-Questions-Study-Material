@@ -6,6 +6,21 @@
     <meta name="theme-color" content="#f5f7fb">
     <meta name="description" content="Read the five ISC2 CC study domains and practice randomized CC or advanced Security+ questions with explanations.">
     <title>CC Ready | Cybersecurity Study and Practice</title>
+    <script>
+      (() => {
+        let preference = "system";
+        try {
+          const saved = localStorage.getItem("cc-ready-theme");
+          if (saved === "light" || saved === "dark") preference = saved;
+        } catch (error) {
+          console.warn("Unable to read the saved color theme; using the system preference.", error);
+        }
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = preference === "system" ? (systemPrefersDark ? "dark" : "light") : preference;
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.dataset.themePreference = preference;
+      })();
+    </script>
     <link rel="stylesheet" href="./styles.css">
     <script type="module" src="./app.js"></script>
   </head>
@@ -33,7 +48,14 @@
       <main class="main-content">
         <header class="topbar">
           <div class="breadcrumb">Study room <span aria-hidden="true">/</span> <strong id="page-label">Overview</strong></div>
-          <span class="topbar-label">CC & Security+ self-study</span>
+          <label class="theme-setting">
+            <span class="sr-only">Color theme</span>
+            <select id="theme-select" aria-label="Color theme">
+              <option value="system">System setting</option>
+              <option value="light">Light mode</option>
+              <option value="dark">Dark mode</option>
+            </select>
+          </label>
         </header>
         <div id="app" class="page-content" aria-live="polite"></div>
       </main>
