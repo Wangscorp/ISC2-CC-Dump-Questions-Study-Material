@@ -223,9 +223,16 @@ h1, h2, h3 { font-family: Manrope, "Segoe UI", sans-serif; }
 .focus-domain { min-height: 34px; padding: 0 11px; font-size: 10px; }
 
 .quiz-top { display: flex; align-items: center; justify-content: space-between; margin: 0 0 28px; }
+.quiz-status { display: flex; align-items: center; gap: 8px; }
 .back-link { padding: 4px 0; color: #7c8799; background: none; border: 0; font-size: 11px; font-weight: 600; }
 .back-link span { margin-right: 6px; }
 .mode-pill { padding: 6px 9px; color: #6179cf; background: #edf1ff; border-radius: 5px; font-size: 8px; font-weight: 700; letter-spacing: .8px; }
+.exam-timer { display: flex; align-items: baseline; gap: 6px; padding: 6px 9px; color: #526078; background: #f3f5f9; border: 1px solid var(--line); border-radius: 5px; }
+.exam-timer > span { color: #8994a6; font-size: 8px; font-weight: 700; letter-spacing: .5px; }
+.exam-timer strong { min-width: 46px; font-variant-numeric: tabular-nums; font-size: 11px; }
+.exam-timer.is-low { color: #ae4c56; background: #fff0f1; border-color: #f1d8da; }
+.submit-exam-button { min-height: 32px; padding: 0 10px; font-size: 9px; }
+.exam-expired { margin: 7px 0; color: #ae4c56 !important; font-weight: 700; }
 .quiz-progress-row { display: flex; justify-content: space-between; margin-bottom: 9px; color: #526078; font-size: 10px; font-weight: 600; }
 .quiz-progress-row > span:last-child { color: #8d98a9; font-weight: 500; }
 .progress-track, .score-track, .result-track { overflow: hidden; background: #e9edf5; border-radius: 8px; }
@@ -362,6 +369,8 @@ h1, h2, h3 { font-family: Manrope, "Segoe UI", sans-serif; }
   .advanced-promo { align-items: flex-start; flex-direction: column; padding: 15px; }
   .advanced-promo > .button { width: 100%; }
   .question-layout { grid-template-columns: 1fr; gap: 14px; margin-top: 23px; }
+  .quiz-top { align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .quiz-status { justify-content: flex-end; gap: 5px; flex-wrap: wrap; }
   .quiz-side-note { display: none; }
   .question-title { font-size: 20px; }
   .answer-option { min-height: 52px; }
@@ -532,6 +541,16 @@ h1, h2, h3 { font-family: Manrope, "Segoe UI", sans-serif; }
 :root[data-theme="dark"] .feedback-answer {
   background: #202c3f;
   border-color: #3a465b;
+}
+
+:root[data-theme="dark"] .exam-timer {
+  color: #e6ebf4;
+  background: #202c3f;
+  border-color: #3a465b;
+}
+
+:root[data-theme="dark"] .exam-timer > span {
+  color: #aab6ca;
 }
 
 :root[data-theme="dark"] .feedback-answer > span,

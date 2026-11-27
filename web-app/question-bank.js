@@ -4,8 +4,9 @@
     number: "01",
     name: "Security Principles",
     shortName: "Principles",
-    summary: "Build a foundation in security goals, risk, governance, ethics, and controls.",
-    topics: ["CIA triad and information assurance", "Risk assessment and treatment", "Governance and security controls", "Ethics, privacy, and compliance"],
+    examWeight: "24%",
+    summary: "Apply foundational cybersecurity concepts, risk thinking, controls, privacy, and professional ethics.",
+    topics: ["Confidentiality, integrity, availability, and AAA", "Threats, vulnerabilities, and risk lifecycle", "Security controls and governance documents", "Privacy, due care, due diligence, and ethics"],
     resources: [
       { label: "Security Principles", path: "Resources by ISC2/Security Principles.pdf" },
       { label: "Risk Management", path: "Resources by ISC2/Risk Management.pdf" },
@@ -15,10 +16,11 @@
   {
     id: "continuity",
     number: "02",
-    name: "Business Continuity, Disaster Recovery & Incident Response",
-    shortName: "Continuity & response",
-    summary: "Recognize how organizations prepare for disruption, respond to incidents, and restore operations.",
-    topics: ["Business impact analysis and continuity", "Incident response lifecycle", "Disaster recovery and recovery sites", "Recovery time and recovery point objectives"],
+    name: "Security Governance",
+    shortName: "Governance",
+    examWeight: "17.3%",
+    summary: "Connect governance, risk, compliance, security culture, program measurement, and resilience.",
+    topics: ["Governance, risk, and compliance (GRC)", "Frameworks, policies, laws, and obligations", "Awareness, culture, metrics, and reporting", "Business continuity, disaster recovery, and resilience"],
     resources: [
       { label: "Chapter 2", path: "Resources by ISC2/Chapter - 2.pdf" },
       { label: "BCP, IR, and DR notes", path: "Last Week Preparations/Clear Your Knowledge on IRP DRP BCP.pdf" },
@@ -28,10 +30,11 @@
   {
     id: "access",
     number: "03",
-    name: "Access Controls Concepts",
-    shortName: "Access controls",
-    summary: "Apply identity, authentication, authorization, and physical and logical access controls.",
-    topics: ["Identification, authentication, and authorization", "MFA and authentication factors", "DAC, MAC, and RBAC", "Least privilege and separation of duties"],
+    name: "Identity and Access Management (IAM) Concepts",
+    shortName: "IAM",
+    examWeight: "20%",
+    summary: "Manage identities through their lifecycle and enforce appropriate logical and physical access.",
+    topics: ["Identity lifecycle, roles, and provisioning", "Authentication, MFA, SSO, and federation", "Authorization models and access reviews", "Least privilege, separation of duties, and service identities"],
     resources: [
       { label: "Access Control Concepts", path: "Resources by ISC2/Access Control Concepts.pdf" },
       { label: "Chapter 3", path: "Resources by ISC2/Chapter -  3.pdf" }
@@ -40,10 +43,11 @@
   {
     id: "network",
     number: "04",
-    name: "Network Security",
-    shortName: "Network security",
-    summary: "Understand network models, common devices and protocols, threats, and secure design.",
-    topics: ["OSI model, devices, and protocols", "Network threats and defensive tools", "Segmentation and secure architecture", "Cloud service and deployment models"],
+    name: "Networking and Cloud Security Concepts",
+    shortName: "Networking & cloud",
+    examWeight: "21.3%",
+    summary: "Protect network paths, modern architectures, wireless and embedded systems, and cloud services.",
+    topics: ["OSI, TCP/IP, IPv4/IPv6, and VPNs", "Firewalls, ports, wireless, IoT, and ICS", "Segmentation, defense in depth, and zero trust", "Cloud models, characteristics, and shared responsibility"],
     resources: [
       { label: "Network Security", path: "Resources by ISC2/Network Security.pdf" },
       { label: "Chapter 4", path: "Resources by ISC2/Chapter -  4.pdf" },
@@ -53,10 +57,11 @@
   {
     id: "operations",
     number: "05",
-    name: "Security Operations",
-    shortName: "Security operations",
-    summary: "Practice secure day-to-day operations, data handling, monitoring, and configuration.",
-    topics: ["Data classification, handling, and destruction", "Logging and monitoring", "Encryption and cryptographic integrity", "Configuration, change, and patch management"],
+    name: "Security Operations and Incident Response",
+    shortName: "Operations & response",
+    examWeight: "17.3%",
+    summary: "Handle data securely, interpret events, use threat context, respond to incidents, and test readiness.",
+    topics: ["Data handling, classification, encryption, and sanitization", "Logging, monitoring, correlation, and event triage", "Threat actors, intelligence, and threat frameworks", "Incident response, evidence, exercises, and security testing"],
     resources: [
       { label: "Security Operations", path: "Resources by ISC2/Security Operations.pdf" },
       { label: "Chapter 5", path: "Resources by ISC2/Chapter -  5.pdf" }
@@ -137,7 +142,7 @@ export const coreQuestions = [
   },
   {
     id: "c2",
-    domain: "continuity",
+    domain: "operations",
     topic: "Incident response",
     prompt: "A monitoring alert indicates a compromised workstation. After confirming the incident, what is the most appropriate immediate response objective?",
     choices: ["Contain the incident to limit further impact", "Wipe all organizational systems", "Resume normal operations without investigation", "Publish the incident details publicly"],

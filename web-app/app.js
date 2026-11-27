@@ -3,6 +3,8 @@ import { lessons, securityPlusDomains } from "./study-content.js";
 import { generateCcQuestions, generateSecurityPlusQuestions } from "./question-generator.js";
 
 const EXAM_PASS_PERCENT = 80;
+const EXAM_MIN_DURATION_MS = 60 * 60 * 1000;
+const EXAM_QUESTIONS_PER_HOUR = 100;
 const ccQuestions = [...coreQuestions, ...generateCcQuestions()];
 const securityPlusQuestions = generateSecurityPlusQuestions();
 const app = document.querySelector("#app");
@@ -21,7 +23,10 @@ const state = {
   quiz: [],
   answers: [],
   revealed: new Set(),
-  currentQuestion: 0
+  currentQuestion: 0,
+  examDeadline: null,
+  examTimerId: null,
+  examExpired: false
 };
 
 function applyTheme(preference) {
@@ -176,6 +181,7 @@ function bindQuizSettings() {
 }
 
 function renderHome() {
+  clearExamTimer();
   state.view = "home";
   state.course = "cc";
   state.selectedDomain = "all";
@@ -188,7 +194,7 @@ function renderHome() {
       <div>
         <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CC EXAM STUDY ROOM</div>
         <h1>Build confidence,<br><span>one concept at a time.</span></h1>
-        <p class="welcome-copy">Read self-contained study guides for all five domains, then practice with original, randomized questions and review answer explanations without leaving the app.</p>
+        <p class="welcome-copy">Study expanded lessons aligned to the five current exam domains, then practice with original questions and review answer explanations.</p>
         <div class="welcome-actions">
           <button class="button button-primary" id="start-study" type="button">Start a 100-question set <span aria-hidden="true">→</span></button>
           <button class="button button-quiet" data-open-reading type="button">Read the domains</button>
@@ -217,7 +223,7 @@ function renderHome() {
           </button>
           <button class="mode-card" data-mode="exam" type="button" aria-pressed="false">
             <span class="mode-icon exam-icon" aria-hidden="true">◷</span>
-            <span><strong>Exam mode</strong><small>Answer the set first. Earn a passing grade at 80%, then review your results and explanations.</small></span>
+            <span><strong>Exam mode</strong><small>Timed: 60 minutes per 100 questions. Unanswered questions auto-submit when time expires.</small></span>
             <span class="mode-check" aria-hidden="true">✓</span>
           </button>
         </div>
@@ -282,6 +288,7 @@ function renderHome() {
 }
 
 function renderReading(domainId = state.readingDomain) {
+  clearExamTimer();
   state.view = "reading";
   state.course = "cc";
   state.readingDomain = domains.some((domain) => domain.id === domainId) ? domainId : domains[0].id;
@@ -293,7 +300,7 @@ function renderReading(domainId = state.readingDomain) {
     <section class="page-intro">
       <div class="eyebrow"><span class="eyebrow-dot"></span> READ & LEARN</div>
       <h1>Understand the five domains.</h1>
-      <p class="welcome-copy">Read concise lessons and key takeaways for each domain right here in the app. No PDF or outside document is needed to study these topics.</p>
+      <p class="welcome-copy">Build your foundation across the five current CC exam domains with expanded lessons, practical examples, and key takeaways.</p>
     </section>
     <div class="reading-layout">
       <nav class="reading-domain-nav" aria-label="Select a CC study domain">
@@ -302,7 +309,7 @@ function renderReading(domainId = state.readingDomain) {
       </nav>
       <article class="reading-content">
         <div class="reading-heading">
-          <div class="domain-number">${domain.number} / CC STUDY GUIDE</div>
+          <div class="domain-number">DOMAIN ${domain.number} · ${escapeHtml(domain.examWeight)} OF THE EXAM</div>
           <h2>${escapeHtml(domain.name)}</h2>
           <p>${escapeHtml(domain.summary)}</p>
           <div class="topic-list">${domain.topics.map((topic) => `<span>${escapeHtml(topic)}</span>`).join("")}</div>
@@ -317,7 +324,7 @@ function renderReading(domainId = state.readingDomain) {
         <button class="button button-primary" id="practice-reading-domain" type="button">Practice ${escapeHtml(domain.shortName)} · 100 questions <span aria-hidden="true">→</span></button>
       </article>
     </div>
-    <div class="disclaimer"><span aria-hidden="true">ⓘ</span> Study summaries are learning aids. Consult the current ISC2 exam outline and the linked source materials for authoritative scope and detail.</div>
+    <div class="disclaimer"><span aria-hidden="true">ⓘ</span> Independent study material aligned to the current CC exam outline, effective September 1, 2026. Use the <a href="https://www.isc2.org/certifications/cc/cc-certification-exam-outline" target="_blank" rel="noopener noreferrer">official ISC2 outline</a> for authoritative objectives and check legacy source notes against it.</div>
   `;
   document.querySelectorAll("[data-reading-domain]").forEach((button) =>
     button.addEventListener("click", () => renderReading(button.dataset.readingDomain))
@@ -332,6 +339,7 @@ function renderReading(domainId = state.readingDomain) {
 }
 
 function renderSecurityPlus() {
+  clearExamTimer();
   state.view = "secplus";
   state.course = "security-plus";
   state.selectedDomain = "all";
@@ -351,7 +359,7 @@ function renderSecurityPlus() {
       <div class="practice-panel">
         <div class="mode-options" role="group" aria-label="Security+ practice mode">
           <button class="mode-card is-selected" data-mode="practice" type="button" aria-pressed="true"><span class="mode-icon practice-icon" aria-hidden="true">✦</span><span><strong>Study mode</strong><small>Check answers and review explanations as you go.</small></span><span class="mode-check" aria-hidden="true">✓</span></button>
-          <button class="mode-card" data-mode="exam" type="button" aria-pressed="false"><span class="mode-icon exam-icon" aria-hidden="true">◷</span><span><strong>Exam mode</strong><small>Finish the full set. Earn a passing grade at 80%, then review your score.</small></span><span class="mode-check" aria-hidden="true">✓</span></button>
+          <button class="mode-card" data-mode="exam" type="button" aria-pressed="false"><span class="mode-icon exam-icon" aria-hidden="true">◷</span><span><strong>Exam mode</strong><small>Timed: 60 minutes per 100 questions. Unanswered questions auto-submit when time expires.</small></span><span class="mode-check" aria-hidden="true">✓</span></button>
         </div>
         <div class="practice-settings">
           <label class="setting-field">Advanced topic
@@ -409,6 +417,46 @@ function selectBalancedQuestions(candidates, count) {
   return shuffle(selected);
 }
 
+function getExamDuration(questionCount) {
+  return Math.max(
+    EXAM_MIN_DURATION_MS,
+    Math.round((questionCount / EXAM_QUESTIONS_PER_HOUR) * EXAM_MIN_DURATION_MS)
+  );
+}
+
+function formatExamTime(milliseconds) {
+  const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const formattedMinutes = String(minutes).padStart(2, "0");
+  const formattedSeconds = String(seconds).padStart(2, "0");
+  return hours
+    ? `${String(hours).padStart(2, "0")}:${formattedMinutes}:${formattedSeconds}`
+    : `${formattedMinutes}:${formattedSeconds}`;
+}
+
+function clearExamTimer() {
+  if (state.examTimerId !== null) {
+    window.clearInterval(state.examTimerId);
+    state.examTimerId = null;
+  }
+  state.examDeadline = null;
+}
+
+function updateExamTimer() {
+  if (state.view !== "quiz" || state.mode !== "exam" || state.examDeadline === null) return;
+  const remaining = state.examDeadline - Date.now();
+  const timer = document.querySelector("#exam-timer");
+  const timerContainer = document.querySelector("#exam-timer-container");
+  if (timer) timer.textContent = formatExamTime(remaining);
+  timerContainer?.classList.toggle("is-low", remaining <= 5 * 60 * 1000);
+  if (remaining <= 0) {
+    state.examExpired = true;
+    renderResults();
+  }
+}
+
 function beginQuiz() {
   const pool = questionPool();
   if (pool.length < 100) {
@@ -430,6 +478,11 @@ function beginQuiz() {
   state.answers = Array(state.quiz.length).fill(null);
   state.revealed = new Set();
   state.currentQuestion = 0;
+  clearExamTimer();
+  state.examExpired = false;
+  if (state.mode === "exam") {
+    state.examDeadline = Date.now() + getExamDuration(state.quiz.length);
+  }
   const nextSeen = new Set([...seen, ...state.quiz.map((question) => question.id)]);
   writeQuestionHistory(keys.seen, [...nextSeen]);
   writeQuestionHistory(keys.last, state.quiz.map((question) => question.id));
@@ -437,6 +490,9 @@ function beginQuiz() {
   pageLabel.textContent = `${getCourseName()} ${state.mode === "exam" ? "Exam mode" : "Study mode"}`;
   setActiveNav();
   renderQuiz();
+  if (state.mode === "exam") {
+    state.examTimerId = window.setInterval(updateExamTimer, 1000);
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -456,7 +512,15 @@ function renderQuiz() {
   app.innerHTML = `
     <section class="quiz-top">
       <button class="back-link" id="exit-quiz" type="button"><span aria-hidden="true">←</span> Exit set</button>
-      <span class="mode-pill">${state.course === "cc" ? "CC" : "SECURITY+ ADVANCED"} · ${state.mode === "exam" ? "EXAM MODE" : "STUDY MODE"}</span>
+      <div class="quiz-status">
+        <span class="mode-pill">${state.course === "cc" ? "CC" : "SECURITY+ ADVANCED"} · ${state.mode === "exam" ? "EXAM MODE" : "STUDY MODE"}</span>
+        ${state.mode === "exam" ? `
+          <div class="exam-timer" id="exam-timer-container" role="timer" aria-label="Time remaining">
+            <span>TIME LEFT</span><strong id="exam-timer">${formatExamTime(state.examDeadline - Date.now())}</strong>
+          </div>
+          <button class="button button-outline submit-exam-button" id="submit-exam" type="button">Submit exam</button>
+        ` : ""}
+      </div>
     </section>
     <div class="quiz-progress-row"><span>Question ${state.currentQuestion + 1} <span class="muted">of ${state.quiz.length}</span></span><span>${answered} answered</span></div>
     <div class="progress-track"><span style="width:${progress}%"></span></div>
@@ -495,14 +559,14 @@ function renderQuiz() {
               : ""}
             ${state.currentQuestion < state.quiz.length - 1
               ? `<button class="button button-primary" id="next-question" type="button">${showFeedback || selectedAnswer !== null ? "Next question" : "Skip"} <span aria-hidden="true">→</span></button>`
-              : `<button class="button button-primary" id="finish-quiz" type="button">Finish set <span aria-hidden="true">✓</span></button>`}
+              : `<button class="button button-primary" id="finish-quiz" type="button">${state.mode === "exam" ? "Submit exam" : "Finish set"} <span aria-hidden="true">✓</span></button>`}
           </div>
         </div>
       </div>
       <aside class="quiz-side-note">
         <span class="note-icon" aria-hidden="true">✦</span>
         <strong>${state.mode === "exam" ? "Trust what you know." : "Think it through."}</strong>
-        <p>${state.mode === "exam" ? "Choose your best answer. You can move between questions; explanations appear when you finish." : "Look for the security principle behind the scenario. Check your answer when you are ready."}</p>
+        <p>${state.mode === "exam" ? "Choose your best answer. The timer scales with set length, and unanswered questions are submitted when it expires." : "Look for the security principle behind the scenario. Check your answer when you are ready."}</p>
         <div class="side-domain-label">STUDY DOMAIN</div>
         <div class="side-domain-name">${escapeHtml(domain.name)}</div>
       </aside>
@@ -525,7 +589,26 @@ function renderQuiz() {
     document.querySelector(".answer-feedback")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
   document.querySelector("#next-question")?.addEventListener("click", () => moveQuestion(1));
-  document.querySelector("#finish-quiz")?.addEventListener("click", renderResults);
+  document.querySelector("#submit-exam")?.addEventListener("click", submitExam);
+  document.querySelector("#finish-quiz")?.addEventListener("click", finishQuiz);
+}
+
+function submitExam() {
+  if (state.examDeadline !== null && Date.now() >= state.examDeadline) {
+    state.examExpired = true;
+    renderResults();
+    return;
+  }
+  if (!window.confirm("Submit your exam now? Unanswered questions will count as incorrect.")) {
+    updateExamTimer();
+    return;
+  }
+  renderResults();
+}
+
+function finishQuiz() {
+  if (state.mode === "exam") submitExam();
+  else renderResults();
 }
 
 function moveQuestion(direction) {
@@ -534,6 +617,7 @@ function moveQuestion(direction) {
 }
 
 function renderResults() {
+  clearExamTimer();
   state.view = "results";
   const courseName = getCourseName();
   const courseDomains = getCourseDomains();
@@ -565,6 +649,7 @@ function renderResults() {
       <div class="eyebrow">${courseName === "CC" ? "CC SET COMPLETE" : "SECURITY+ ADVANCED SET COMPLETE"}</div>
       <h1>${percent >= 80 ? "Nicely done." : "Keep building."}</h1>
       ${state.mode === "exam" ? `<div class="exam-grade ${examPassed ? "is-pass" : "is-fail"}" role="status">${examPassed ? "PASS" : "NOT PASSED"} · ${EXAM_PASS_PERCENT}% required</div>` : ""}
+      ${state.examExpired ? `<p class="exam-expired" role="status">Time expired. Your answers were submitted automatically.</p>` : ""}
       <p>${encouragement}</p>
     </section>
     <section class="results-grid">

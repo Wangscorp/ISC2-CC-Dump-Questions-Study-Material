@@ -2,11 +2,11 @@
 
 ## Introduction
 
-The content in this repo is based on the self-paced course called Certified in Cybersecurity from (ISC)2, which is a preparation for (ISC)2 Certified in Cybersecurity.
+This repository contains independent study material for the (ISC)² Certified in Cybersecurity (CC) certification.
 
-In this entry-level cybersecurity certification, the domains included are: Security Principles, Business Continuity, Disaster Recovery & Incident Response Concepts, Access Controls Concepts, Network Security and Security Operations.
+The current (ISC)² Certified in Cybersecurity (CC) exam outline, effective September 1, 2026, has five domains: Security Principles, Security Governance, Identity and Access Management (IAM) Concepts, Networking and Cloud Security Concepts, and Security Operations and Incident Response. Some source PDFs in this repository follow an earlier outline; use the [current official exam outline](https://www.isc2.org/certifications/cc/cc-certification-exam-outline) as the authority for exam scope.
 
-This Official (ISC)² Certified in Cybersecurity (CC) self-paced course provides a comprehensive review of information systems security concepts, industry best practices and terminology. The goal of this content is to provide students with the core knowledge necessary to be a successful entry-level cybersecurity practitioner in today’s world and review concepts outlined in the Official (ISC)² Certified in Cybersecurity (CC) Exam Outline.
+This repository is an independent study aid containing original explanations, questions, and reference material for foundational cybersecurity topics. It is not an official (ISC)² course, and its content should be checked against the current exam outline.
 
 ## Step By Step to prepare for ISC2 CC exam
 1. Start The ISC2 CC course
@@ -17,9 +17,9 @@ This Official (ISC)² Certified in Cybersecurity (CC) self-paced course provides
 
 ## CC Ready web app
 
-This repository includes a static, browser-based study app in the [`web-app/`](./web-app/) folder. To run it locally, start `python -m http.server 8000` from the repository root and visit `http://localhost:8000/web-app/`. You can also publish the repository with GitHub Pages. It includes self-contained, readable summaries of all five CC domains, randomized CC and separate advanced Security+ practice, immediate study-mode feedback with locked submitted answers and explanations for right and wrong choices, exam mode graded pass/fail at an 80% practice cutoff, and domain performance insights. This practice cutoff is not an official scaled exam score. Domain lessons and answer explanations are displayed in the app; no PDF links are required for studying. The color-theme control supports light, dark, and system settings, follows the operating-system preference by default, and remembers an explicit choice in the browser.
+This repository includes a static, browser-based study app in the [`web-app/`](./web-app/) folder. To run it locally, start `python -m http.server 8000` from the repository root and visit `http://localhost:8000/web-app/`. You can also publish the repository with GitHub Pages. It includes expanded lessons aligned to all five current CC domains, randomized CC and separate advanced Security+ practice, immediate study-mode feedback with explanations for right and wrong choices, and domain performance insights. Exam mode is graded pass/fail at an 80% practice cutoff and timed at 60 minutes per 100 questions, scaled for longer sets; it can be submitted manually or auto-submits when time expires. The practice cutoff is not an official scaled exam score. The color-theme control supports light, dark, and system settings and remembers an explicit choice in the browser.
 
-The CC section provides over 6,000 original question variations generated from 125 curated course concepts; each attempt has at least 100 questions. Previously used questions are tracked in the browser and avoided until the pool is exhausted. The separate advanced Security+ section creates its own question sets from the concepts in the repository's supplied Security+ notes. These are original practice questions, not official ISC2 or CompTIA exam questions. The supplied Security+ notes reference the older SY0-501 exam, so check CompTIA's current objectives separately.
+The CC section provides more than 7,700 original question variations based on over 150 curated concepts; each attempt has at least 100 questions. Previously used questions are tracked in the browser and avoided until the pool is exhausted. The separate advanced Security+ section creates its own question sets from the concepts in the repository's supplied Security+ notes. These are original practice questions, not official ISC2 or CompTIA exam questions. The supplied Security+ notes reference the older SY0-501 exam, so check CompTIA's current objectives separately.
 
 To publish on GitHub Pages, open the repository's **Settings → Pages**, choose **Deploy from a branch**, and select the branch and root (`/`) folder. The app will be available at `https://<owner>.github.io/<repository>/web-app/`. No build step or package installation is required.
 
@@ -27,8 +27,9 @@ Authored examples are in [`web-app/question-bank.js`](./web-app/question-bank.js
 
 
 
-## Repo objectives
+## Legacy repository learning objectives
 
+The following objectives reflect the older source materials in this repository; they are not a substitute for the current exam outline linked above.
 1. Discuss the foundational concepts of cybersecurity principles. 
 2. Recognize foundational security concepts of information assurance. 
 3. Define risk management terminology and summarize the process. 
